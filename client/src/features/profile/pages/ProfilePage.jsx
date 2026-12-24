@@ -68,7 +68,7 @@ const ProfilePage = () => {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Sleek Page Header */}
       <div className="mb-10">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-300 tracking-tight">
+        <h1 className="text-3xl md:text-4xl font-extrabold cq-action tracking-tight">
           Command Center
         </h1>
         <p className="text-gray-500 dark:text-gray-400 mt-2 font-medium">Manage your identity, security, and subscription passes.</p>
@@ -171,18 +171,18 @@ const ProfilePage = () => {
           </div>
 
           {activeTab === 'profile' ? (
-            <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-6 sm:p-8 shadow-xl shadow-indigo-500/5">
+            <div className="relative overflow-hidden cq-surface p-6 sm:p-8 shadow-xl shadow-indigo-500/5">
               <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-6 tracking-tight">
                 Profile Identity
               </h2>
               <form onSubmit={handleProfileUpdate} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
+                  <label htmlFor="profile-name" className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
                     Full Legal Name
                   </label>
                   <div className="relative">
                     <HiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400 w-5 h-5 pointer-events-none" />
-                    <input
+                    <input id="profile-name" autoComplete="name"
                       type="text"
                       value={profile.name}
                       onChange={(e) =>
@@ -194,12 +194,12 @@ const ProfilePage = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
+                  <label htmlFor="profile-email" className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
                     Primary Email
                   </label>
                   <div className="relative">
                     <HiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5 pointer-events-none" />
-                    <input
+                    <input id="profile-email" autoComplete="email"
                       type="email"
                       value={user?.email}
                       className="w-full bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-800 rounded-xl px-4 py-3 pl-12 text-gray-500 dark:text-gray-500 font-medium cursor-not-allowed"
@@ -208,12 +208,12 @@ const ProfilePage = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
+                  <label htmlFor="profile-phone" className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
                     Contact Number
                   </label>
                   <div className="relative">
                     <HiPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400 w-5 h-5 pointer-events-none" />
-                    <input
+                    <input id="profile-phone" autoComplete="tel"
                       type="tel"
                       value={profile.phone}
                       onChange={(e) =>
@@ -237,18 +237,18 @@ const ProfilePage = () => {
               </form>
             </div>
           ) : activeTab === 'password' ? (
-            <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-6 sm:p-8 shadow-xl shadow-rose-500/5">
+            <div className="relative overflow-hidden cq-surface p-6 sm:p-8 shadow-xl shadow-rose-500/5">
               <h2 className="text-2xl font-extrabold text-gray-900 dark:text-white mb-6 tracking-tight">
                 Security & Authentication
               </h2>
               <form onSubmit={handlePasswordChange} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
+                  <label htmlFor="profile-current-password" className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
                     Current Password
                   </label>
                   <div className="relative">
                     <HiLockClosed className="absolute left-4 top-1/2 -translate-y-1/2 text-rose-400 w-5 h-5 pointer-events-none" />
-                    <input
+                    <input id="profile-current-password" autoComplete="current-password"
                       type="password"
                       value={passwords.currentPassword}
                       onChange={(e) =>
@@ -260,12 +260,12 @@ const ProfilePage = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
+                  <label htmlFor="profile-new-password" className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
                     New Password
                   </label>
                   <div className="relative">
                     <HiLockClosed className="absolute left-4 top-1/2 -translate-y-1/2 text-rose-400 w-5 h-5 pointer-events-none" />
-                    <input
+                    <input id="profile-new-password" autoComplete="new-password"
                       type="password"
                       value={passwords.newPassword}
                       onChange={(e) =>
@@ -278,12 +278,12 @@ const ProfilePage = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
+                  <label htmlFor="profile-confirm-password" className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-1.5 ml-1">
                     Confirm New Password
                   </label>
                   <div className="relative">
                     <HiLockClosed className="absolute left-4 top-1/2 -translate-y-1/2 text-rose-400 w-5 h-5 pointer-events-none" />
-                    <input
+                    <input id="profile-confirm-password" autoComplete="new-password"
                       type="password"
                       value={passwords.confirmPassword}
                       onChange={(e) =>
@@ -307,7 +307,7 @@ const ProfilePage = () => {
               </form>
             </div>
           ) : activeTab === 'payments' ? (
-            <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-4 sm:p-6 shadow-xl shadow-indigo-500/5">
+            <div className="relative overflow-hidden cq-surface p-4 sm:p-6 shadow-xl shadow-indigo-500/5">
               <PaymentHistoryList />
             </div>
           ) : null}

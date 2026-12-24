@@ -111,7 +111,7 @@ const PaymentForm = ({ plan, onSubmit, loading }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="cq-payment-form space-y-6">
       {/* Plan Summary */}
       <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
         <div className="flex justify-between items-center">
@@ -171,7 +171,7 @@ const PaymentForm = ({ plan, onSubmit, loading }) => {
         </div>
 
         {/* Coming Soon Banner for other methods */}
-        <div className="bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl p-4">
+        <div className="bg-gray-50 dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-xl p-4">
           <div className="flex items-center gap-3">
             <div className="flex-1">
               <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-1">
@@ -199,7 +199,7 @@ const PaymentForm = ({ plan, onSubmit, loading }) => {
             Complete the payment to our UPI ID: <strong>{UPI_CONFIG.id}</strong>
           </li>
           <li>Enter the UPI transaction ID below (12-20 characters)</li>
-          <li>Upload a screenshot of the payment (optional)</li>
+          <li>Screenshot upload is coming soon</li>
           <li>Admin will verify and approve your payment within 24 hours</li>
         </ol>
         <div className="mt-3 pt-3 border-t border-blue-200 dark:border-blue-800/50">
@@ -218,12 +218,12 @@ const PaymentForm = ({ plan, onSubmit, loading }) => {
 
       {/* Transaction ID */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+        <label htmlFor="payment-transaction" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
           Transaction / Reference ID
         </label>
         <input
           type="text"
-          name="transactionId"
+          name="transactionId" id="payment-transaction" aria-invalid={Boolean(transactionError)} aria-describedby={transactionError ? "payment-error" : undefined}
           value={formData.transactionId}
           onChange={handleChange}
           className={`input-field ${
@@ -233,7 +233,7 @@ const PaymentForm = ({ plan, onSubmit, loading }) => {
           required
         />
         {transactionError && (
-          <p className="mt-1 text-sm text-red-600">{transactionError}</p>
+          <p id="payment-error" role="alert" className="mt-1 text-sm text-red-600">{transactionError}</p>
         )}
         <div className="mt-2 text-xs text-gray-500 dark:text-gray-400">
           <p>Valid formats:</p>

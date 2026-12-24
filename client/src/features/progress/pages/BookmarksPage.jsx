@@ -61,7 +61,7 @@ const BookmarksPage = () => {
         <div className="inline-flex items-center justify-center p-3 bg-white/50 dark:bg-gray-800/50 backdrop-blur-md rounded-2xl mb-4 shadow-xl border border-gray-200/50 dark:border-gray-700/50 relative z-10 group">
           <HiBookmark className="text-4xl text-indigo-500 drop-shadow-[0_0_10px_rgba(99,102,241,0.5)] group-hover:scale-110 transition-transform duration-500" />
         </div>
-        <h1 className="relative z-10 text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-indigo-800 dark:from-indigo-300 dark:to-cyan-200 tracking-tight leading-tight mb-4">
+        <h1 className="relative z-10 text-4xl md:text-5xl font-extrabold cq-heading-ink tracking-tight leading-tight mb-4">
           Saved Intel Library
         </h1>
         <p className="relative z-10 text-lg sm:text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-medium mb-4">
@@ -80,7 +80,7 @@ const BookmarksPage = () => {
           onClick={() => setSelectedLevel("")}
           className={`px-6 py-2.5 rounded-xl text-[13px] font-black tracking-widest transition-all duration-300 uppercase ${
             !selectedLevel
-              ? 'bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/30'
+              ? 'cq-brand-fill shadow-lg shadow-indigo-500/30'
               : 'bg-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
           }`}
         >
@@ -92,7 +92,7 @@ const BookmarksPage = () => {
             onClick={() => setSelectedLevel(level.id)}
             className={`px-6 py-2.5 rounded-xl text-[13px] font-black tracking-widest transition-all duration-300 uppercase flex items-center gap-2 ${
               selectedLevel === level.id
-                ? 'bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/30'
+                ? 'cq-brand-fill shadow-lg shadow-indigo-500/30'
                 : 'bg-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
             }`}
           >
@@ -122,7 +122,7 @@ const BookmarksPage = () => {
             if (!q) return null;
 
             return (
-              <div key={bookmark._id} className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-6 shadow-xl shadow-indigo-500/5 transition-all hover:shadow-2xl">
+              <div key={bookmark._id} className="relative overflow-hidden cq-surface p-6 shadow-xl shadow-indigo-500/5 transition-all hover:shadow-2xl">
                 {/* Meta */}
                 <div className="flex items-center justify-between mb-5 border-b border-gray-100 dark:border-gray-700/60 pb-3">
                   <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-indigo-500 dark:text-indigo-400">
@@ -244,7 +244,7 @@ const BookmarksPage = () => {
                     </span>
                     <Link
                       to={`/questions/${bookmark.chapter?._id}`}
-                      className="inline-flex flex-row items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-indigo-500/30 hover:scale-105 active:scale-95 transition-all"
+                      className="inline-flex flex-row items-center justify-center gap-2 px-5 py-2.5 cq-brand-fill rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-indigo-500/30 hover:scale-105 active:scale-95 transition-all"
                     >
                       Vector to Chapter <HiArrowRight className="w-4 h-4" />
                     </Link>

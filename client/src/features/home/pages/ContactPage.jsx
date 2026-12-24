@@ -54,7 +54,7 @@ const ContactPage = () => {
   ];
 
   return (
-    <div className="min-h-screen -mt-16 md:-mt-[72px]">
+    <div className="cq-public-page min-h-screen">
       <SEO 
         title="Contact Us"
         description="Have questions about CaQuest? Reach out to our dedicated support team."
@@ -63,7 +63,7 @@ const ContactPage = () => {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-white dark:from-slate-950 dark:via-indigo-950 dark:to-slate-900 text-gray-900 dark:text-white py-20 md:py-28 transition-colors duration-500">
+      <section className="cq-public-hero relative overflow-hidden cq-hero-surface text-gray-900 dark:text-white py-20 md:py-28 transition-colors duration-500">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.06)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
         <div className="absolute top-[-80px] right-[-60px] w-[350px] h-[350px] bg-indigo-300/20 dark:bg-indigo-500/20 rounded-full blur-[100px] pointer-events-none"></div>
         <div className="absolute bottom-[-60px] left-[-40px] w-[300px] h-[300px] bg-cyan-300/15 dark:bg-cyan-500/15 rounded-full blur-[80px] pointer-events-none"></div>
@@ -74,7 +74,7 @@ const ContactPage = () => {
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6">
             We'd Love to
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-cyan-500 to-emerald-500 dark:from-indigo-400 dark:via-cyan-300 dark:to-emerald-400 mt-2">Hear From You</span>
+            <span className="block cq-action mt-2">Hear From You</span>
           </h1>
           <p className="text-lg text-gray-500 dark:text-slate-300/90 max-w-xl mx-auto font-medium">
             Have questions about plans, materials, or anything else? We're here to help!
@@ -86,7 +86,7 @@ const ContactPage = () => {
       <section className="py-16 bg-white dark:bg-gray-900 relative">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(99,102,241,0.06),transparent)] dark:bg-[radial-gradient(ellipse_80%_50%_at_50%_-20%,rgba(99,102,241,0.12),transparent)]"></div>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {contactMethods.map((m, i) => (
               <A key={i} animation="scale-in" delay={i + 1} className="group relative">
                 <div className={`absolute -inset-[1px] bg-gradient-to-r ${m.gradient} rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm`}></div>
@@ -95,7 +95,7 @@ const ContactPage = () => {
                     {m.icon}
                   </div>
                   <p className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 mb-1">{m.label}</p>
-                  <p className="text-sm font-bold text-gray-900 dark:text-white">{m.value}</p>
+                  <p className="text-sm font-bold text-gray-900 dark:text-white break-words">{m.value}</p>
                 </div>
               </A>
             ))}
@@ -153,7 +153,7 @@ const ContactPage = () => {
                       className="block w-full bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700/60 rounded-xl py-3.5 px-4 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all text-sm font-medium resize-none" placeholder="How can we help you?"></textarea>
                   </div>
                   <button type="submit" disabled={loading}
-                    className="w-full bg-gradient-to-r from-indigo-600 to-cyan-500 text-white font-black py-4 px-6 rounded-xl text-sm tracking-widest uppercase shadow-lg shadow-indigo-500/25 hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+                    className="w-full cq-brand-fill font-black py-4 px-6 rounded-xl text-sm tracking-widest uppercase shadow-lg shadow-indigo-500/25 hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                     {loading ? "Sending..." : "Send Message"}
                   </button>
                 </form>

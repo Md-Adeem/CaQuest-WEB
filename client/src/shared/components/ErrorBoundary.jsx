@@ -38,7 +38,7 @@ class ErrorBoundary extends Component {
               An unexpected error occurred. Please try refreshing the page or
               going back to the homepage.
             </p>
-            {process.env.NODE_ENV === 'development' && this.state.error && (
+            {import.meta.env.DEV && this.state.error && (
               <details className="text-left mb-6 bg-red-50 p-4 rounded-xl border border-red-200">
                 <summary className="text-sm font-medium text-red-700 cursor-pointer">
                   Error Details

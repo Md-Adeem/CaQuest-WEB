@@ -1,32 +1,50 @@
+const violet = {
+  50: "#eeecff",
+  100: "#e4dcff",
+  200: "#d5c7ff",
+  300: "#c3afff",
+  400: "#a58bff",
+  500: "#795cf4",
+  600: "#6544e8",
+  700: "#4b2dbc",
+  800: "#39238d",
+  900: "#281b66",
+  950: "#1b123e",
+};
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
-  darkMode: 'class',
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: "#eff6ff",
-          100: "#dbeafe",
-          200: "#bfdbfe",
-          300: "#93c5fd",
-          400: "#60a5fa",
-          500: "#3b82f6",
-          600: "#2563eb",
-          700: "#1d4ed8",
-          800: "#1e40af",
-          900: "#1e3a8a",
+        primary: violet,
+        indigo: violet,
+        gray: {
+          50: "#f7f7fb",
+          100: "#eeeeF6",
+          200: "#e1e2ed",
+          300: "#ced0df",
+          400: "#a4a8bc",
+          500: "#64687e",
+          600: "#51556c",
+          700: "#39374e",
+          800: "#201e35",
+          900: "#17182c",
+          950: "#151427",
         },
         accent: {
-          50: "#f0fdf4",
-          100: "#dcfce7",
-          500: "#22c55e",
-          600: "#16a34a",
-          700: "#15803d",
+          50: "#f2fbd9",
+          100: "#eaf8c2",
+          500: "#d4fa76",
+          600: "#9bb842",
+          700: "#536c22",
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["DM Sans", "system-ui", "sans-serif"],
+        heading: ["Space Grotesk", "system-ui", "sans-serif"],
       },
     },
   },

@@ -73,7 +73,7 @@ const LeaderboardPage = () => {
             <div className="inline-flex items-center justify-center p-4 bg-white/50 dark:bg-gray-800/50 backdrop-blur-md rounded-2xl mb-6 shadow-xl border border-gray-200/50 dark:border-gray-700/50 group">
               <HiStar className="text-5xl text-yellow-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.5)] group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500" />
             </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-300 dark:to-cyan-300 mb-4 tracking-tight">
+            <h1 className="text-4xl md:text-5xl font-extrabold cq-action dark:from-indigo-300 dark:to-cyan-300 mb-4 tracking-tight">
               Global Leaderboard
             </h1>
             <p className="text-lg text-gray-600 dark:text-slate-400 max-w-2xl mx-auto font-medium">

@@ -1,38 +1,38 @@
 import React, { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "./features/auth/hooks/useAuth";
 
 // Shared
 import Navbar from "./shared/components/Navbar";
+import { StudentSidebar } from "./shared/components/WorkspaceNavigation";
 import Footer from "./shared/components/Footer";
 import Loader from "./shared/components/Loader";
 import ContentProtection from "./shared/components/ContentProtection";
 
 // Auth
-import LoginPage from "./features/auth/pages/LoginPage";
-import RegisterPage from "./features/auth/pages/RegisterPage";
-import ForgotPasswordPage from "./features/auth/pages/ForgotPasswordPage";
-import ResetPasswordPage from "./features/auth/pages/ResetPasswordPage";
 import ProtectedRoute from "./features/auth/components/ProtectedRoute";
 
-import HomePage from "./features/home/pages/HomePage";
-import AboutPage from "./features/home/pages/AboutPage";
-import ContactPage from "./features/home/pages/ContactPage";
-import FAQPage from "./features/home/pages/FAQPage";
-import BlogPage from "./features/home/pages/BlogPage";
-import BlogPostPage from "./features/home/pages/BlogPostPage";
-import LeaderboardPage from "./features/leaderboard/pages/LeaderboardPage";
 
-// Student
-import DashboardPage from "./features/dashboard/pages/DashboardPage";
-import SubjectsPage from "./features/subjects/pages/SubjectsPage";
-import ChaptersPage from "./features/subjects/pages/ChaptersPage";
-import QuestionsPage from "./features/questions/pages/QuestionsPage";
-import SubscriptionPage from "./features/subscription/pages/SubscriptionPage";
-import PaymentPage from "./features/subscription/pages/PaymentPage";
-import ProfilePage from "./features/profile/pages/ProfilePage";
 
-// ========= LAZY LOADED PAGES =========
+const LoginPage = lazy(() => import("./features/auth/pages/LoginPage"));
+const RegisterPage = lazy(() => import("./features/auth/pages/RegisterPage"));
+const ForgotPasswordPage = lazy(() => import("./features/auth/pages/ForgotPasswordPage"));
+const ResetPasswordPage = lazy(() => import("./features/auth/pages/ResetPasswordPage"));
+const HomePage = lazy(() => import("./features/home/pages/HomePage"));
+const AboutPage = lazy(() => import("./features/home/pages/AboutPage"));
+const ContactPage = lazy(() => import("./features/home/pages/ContactPage"));
+const FAQPage = lazy(() => import("./features/home/pages/FAQPage"));
+const BlogPage = lazy(() => import("./features/home/pages/BlogPage"));
+const BlogPostPage = lazy(() => import("./features/home/pages/BlogPostPage"));
+const LeaderboardPage = lazy(() => import("./features/leaderboard/pages/LeaderboardPage"));
+const DashboardPage = lazy(() => import("./features/dashboard/pages/DashboardPage"));
+const SubjectsPage = lazy(() => import("./features/subjects/pages/SubjectsPage"));
+const ChaptersPage = lazy(() => import("./features/subjects/pages/ChaptersPage"));
+const QuestionsPage = lazy(() => import("./features/questions/pages/QuestionsPage"));
+const SubscriptionPage = lazy(() => import("./features/subscription/pages/SubscriptionPage"));
+const PaymentPage = lazy(() => import("./features/subscription/pages/PaymentPage"));
+const ProfilePage = lazy(() => import("./features/profile/pages/ProfilePage"));
+
 const QuizPage = lazy(() => import("./features/quiz/pages/QuizPage"));
 const ProgressPage = lazy(() =>
   import("./features/progress/pages/ProgressPage")
@@ -84,13 +84,20 @@ const LazyRoute = ({ children }) => (
 
 const App = () => {
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  const workspace = Boolean(user) && /^\/(dashboard|profile|progress|bookmarks|subjects|chapters|questions|quiz|payment|subscriptions)(\/|$)/.test(pathname);
 
   return (
     <ContentProtection>
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1 pt-16 md:pt-[72px]">
-        <Routes>
+    <div className="cq-app min-h-screen flex flex-col">
+      <a className="cq-skip-link" href="#cq-main-content">Skip to content</a>
+      <Navbar key={pathname} workspace={workspace} />
+      <main className="cq-main flex-1" id="cq-main-content">
+        <div className={workspace ? "cq-workspace-layout" : undefined}>
+          {workspace && <StudentSidebar level={user.selectedLevel} />}
+          <div className="cq-workspace-content">
+          <LazyRoute>
+            <Routes>
           {/* ========= PUBLIC ========= */}
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -178,9 +185,7 @@ const App = () => {
             path="/quiz/:chapterId"
             element={
               <ProtectedRoute>
-                <LazyRoute>
-                  <QuizPage />
-                </LazyRoute>
+                <QuizPage />
               </ProtectedRoute>
             }
           />
@@ -247,9 +252,7 @@ const App = () => {
             path="/admin/chat"
             element={
               <ProtectedRoute adminOnly>
-                <LazyRoute>
-                  <AdminChatDashboard />
-                </LazyRoute>
+                <AdminChatDashboard />
               </ProtectedRoute>
             }
           />
@@ -257,9 +260,7 @@ const App = () => {
             path="/admin/audit-logs"
             element={
               <ProtectedRoute adminOnly>
-                <LazyRoute>
-                  <AdminAuditLogsPage />
-                </LazyRoute>
+                <AdminAuditLogsPage />
               </ProtectedRoute>
             }
           />
@@ -267,7 +268,10 @@ const App = () => {
           {/* ========= FALLBACK ========= */}
           {/* <Route path="*" element={<Navigate to="/" />} /> */}
           <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+            </Routes>
+          </LazyRoute>
+          </div>
+        </div>
       </main>
       <StudentChatWidget />
       <Footer />

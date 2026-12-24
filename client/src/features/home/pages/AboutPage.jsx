@@ -29,20 +29,20 @@ const AboutPage = () => {
     {
       icon: <HiUserGroup className="w-7 h-7" />,
       title: "Expert Community",
-      description: "Join thousands of aspirants, get doubts solved, and stay motivated throughout your prep.",
+      description: "Ask for help through the study tools and see how your preparation compares on the leaderboard.",
       gradient: "from-emerald-500 to-teal-500",
     },
   ];
 
   const values = [
-    { icon: <HiShieldCheck className="w-6 h-6" />, title: "Quality First", desc: "Every question is reviewed by CA professionals.", gradient: "from-indigo-500 to-blue-500" },
-    { icon: <HiStar className="w-6 h-6" />, title: "Student Success", desc: "95% of our students clear their exams.", gradient: "from-amber-500 to-orange-500" },
+    { icon: <HiShieldCheck className="w-6 h-6" />, title: "Quality First", desc: "Review the reasoning behind answers as you practice.", gradient: "from-indigo-500 to-blue-500" },
+    { icon: <HiStar className="w-6 h-6" />, title: "Student Success", desc: "Find areas to revisit with your performance history.", gradient: "from-amber-500 to-orange-500" },
     { icon: <HiChartBar className="w-6 h-6" />, title: "Data Driven", desc: "Analytics that help you study smarter.", gradient: "from-emerald-500 to-teal-500" },
     { icon: <HiUserGroup className="w-6 h-6" />, title: "Community", desc: "Learn together, grow together.", gradient: "from-purple-500 to-fuchsia-500" },
   ];
 
   return (
-    <div className="min-h-screen -mt-16 md:-mt-[72px]">
+    <div className="cq-public-page min-h-screen">
       <SEO 
         title="About Us"
         description="Learn about CaQuest's mission to empower CA Students with industry-leading mock exams."
@@ -51,7 +51,7 @@ const AboutPage = () => {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-white dark:from-slate-950 dark:via-indigo-950 dark:to-slate-900 text-gray-900 dark:text-white py-24 md:py-32 transition-colors duration-500">
+      <section className="cq-public-hero relative overflow-hidden cq-hero-surface text-gray-900 dark:text-white py-24 md:py-32 transition-colors duration-500">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.06)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
         <div className="absolute top-[-100px] left-[-80px] w-[400px] h-[400px] bg-indigo-300/20 dark:bg-indigo-500/20 rounded-full blur-[120px] pointer-events-none"></div>
         <div className="absolute bottom-[-80px] right-[-60px] w-[350px] h-[350px] bg-cyan-300/15 dark:bg-cyan-500/15 rounded-full blur-[100px] pointer-events-none"></div>
@@ -62,7 +62,7 @@ const AboutPage = () => {
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6">
             Empowering CA
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-cyan-500 to-emerald-500 dark:from-indigo-400 dark:via-cyan-300 dark:to-emerald-400 mt-2">Students Worldwide</span>
+            <span className="block cq-action mt-2">Students Worldwide</span>
           </h1>
           <p className="text-lg sm:text-xl text-gray-500 dark:text-slate-300/90 max-w-2xl mx-auto font-medium leading-relaxed">
             CaQuest is a comprehensive platform designed by professionals to help you ace your CA journey—from Foundation to Final.
@@ -76,7 +76,7 @@ const AboutPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <A animation="fade-up" className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-4">
-              Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500">CaQuest?</span>
+              Why Choose <span className="cq-action">CaQuest?</span>
             </h2>
           </A>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -123,15 +123,15 @@ const AboutPage = () => {
       </section>
 
       {/* CTA */}
-      <section className="relative py-24 overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-white dark:from-slate-950 dark:via-indigo-950 dark:to-slate-900 text-gray-900 dark:text-white transition-colors duration-500">
+      <section className="relative py-24 overflow-hidden cq-hero-surface text-gray-900 dark:text-white transition-colors duration-500">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.06)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
         <div className="absolute top-[-60px] right-[-40px] w-[400px] h-[400px] bg-indigo-300/15 dark:bg-indigo-500/15 rounded-full blur-[100px] pointer-events-none"></div>
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
           <h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">
-            Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-300">Join Us?</span>
+            Ready to <span className="cq-action">Join Us?</span>
           </h2>
           <p className="text-lg text-gray-500 dark:text-slate-300/90 mb-10 font-medium max-w-xl mx-auto">
-            Start your journey with thousands of successful CA aspirants.
+            Choose your CA level to find questions for the subjects you’re revising.
           </p>
           <Link
             to="/register"

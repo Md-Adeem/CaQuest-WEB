@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useQuestions } from "../hooks/useQuestions";
 import QuestionList from "../components/QuestionList";
@@ -51,7 +51,7 @@ const QuestionsPage = () => {
       {/* Premium Hero Header Group */}
       <div className="mb-8">
         {/* Breadcrumb & Header Box */}
-        <div className="relative overflow-hidden rounded-3xl p-8 bg-gradient-to-br from-slate-900 via-slate-800 to-[#0b0f19] border border-slate-700/60 shadow-2xl shadow-indigo-900/20 mb-6">
+        <div className="relative overflow-hidden rounded-3xl p-8 cq-night-surface border border-slate-700/60 shadow-2xl shadow-indigo-900/20 mb-6">
           <div className="absolute w-72 h-72 -top-20 -right-12 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
           
           <div className="relative z-10">
@@ -77,9 +77,9 @@ const QuestionsPage = () => {
               {accessInfo?.subjectType === "MCQ" && (
                 <Link 
                   to={`/quiz/${chapterId}`} 
-                  className="inline-flex shrink-0 items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white text-sm font-bold rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_25px_rgba(99,102,241,0.5)] hover:-translate-y-0.5 transition-all w-full sm:w-auto"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 px-6 py-3 cq-brand-fill text-sm font-bold rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_25px_rgba(99,102,241,0.5)] hover:-translate-y-0.5 transition-all w-full sm:w-auto"
                 >
-                  Start Native Quiz
+                  Start timed quiz
                 </Link>
               )}
             </div>
@@ -94,6 +94,7 @@ const QuestionsPage = () => {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => handlePaperTypeChange("")}
+              aria-pressed={paperType === ""}
               className={`px-4 py-1.5 rounded-xl text-sm font-bold transition-all duration-300 ${
                 !paperType
                   ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/30"
@@ -104,6 +105,7 @@ const QuestionsPage = () => {
             </button>
             <button
               onClick={() => handlePaperTypeChange("RTP")}
+              aria-pressed={paperType === "RTP"}
               className={`px-4 py-1.5 rounded-xl text-sm font-bold transition-all duration-300 ${
                 paperType === "RTP"
                   ? "bg-blue-500 text-white shadow-md shadow-blue-500/30"
@@ -114,6 +116,7 @@ const QuestionsPage = () => {
             </button>
             <button
               onClick={() => handlePaperTypeChange("MTP")}
+              aria-pressed={paperType === "MTP"}
               className={`px-4 py-1.5 rounded-xl text-sm font-bold transition-all duration-300 ${
                 paperType === "MTP"
                   ? "bg-emerald-500 text-white shadow-md shadow-emerald-500/30"
@@ -124,6 +127,7 @@ const QuestionsPage = () => {
             </button>
             <button
               onClick={() => handlePaperTypeChange("PYQS")}
+              aria-pressed={paperType === "PYQS"}
               className={`px-4 py-1.5 rounded-xl text-sm font-bold transition-all duration-300 ${
                 paperType === "PYQS"
                   ? "bg-purple-500 text-white shadow-md shadow-purple-500/30"
@@ -134,6 +138,7 @@ const QuestionsPage = () => {
             </button>
             <button
               onClick={() => handlePaperTypeChange("Practice")}
+              aria-pressed={paperType === "Practice"}
               className={`px-4 py-1.5 rounded-xl text-sm font-bold transition-all duration-300 ${
                 paperType === "Practice"
                   ? "bg-amber-500 text-white shadow-md shadow-amber-500/30"

@@ -152,12 +152,12 @@ const RegisterForm = ({ onSubmit, loading }) => {
       )}
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+        <label htmlFor="registerform-name" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
           Full Name
         </label>
         <div className="relative">
           <HiUser className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <input
+          <input id="registerform-name" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "registerform-name-error" : undefined} autoComplete="name"
             type="text"
             name="name"
             value={formData.name}
@@ -170,18 +170,18 @@ const RegisterForm = ({ onSubmit, loading }) => {
             required
           />
           {errors.name && (
-            <p className="mt-1 text-sm text-red-600">{errors.name}</p>
+            <p id="registerform-name-error" role="alert" className="mt-1 text-sm text-red-600">{errors.name}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+        <label htmlFor="registerform-email" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
           Email Address
         </label>
         <div className="relative">
           <HiMail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <input
+          <input id="registerform-email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "registerform-email-error" : undefined} autoComplete="email"
             type="email"
             name="email"
             value={formData.email}
@@ -194,18 +194,18 @@ const RegisterForm = ({ onSubmit, loading }) => {
             required
           />
           {errors.email && (
-            <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+            <p id="registerform-email-error" role="alert" className="mt-1 text-sm text-red-600">{errors.email}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+        <label htmlFor="registerform-phone" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
           Phone Number
         </label>
         <div className="relative">
           <HiPhone className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <input
+          <input id="registerform-phone" aria-invalid={Boolean(errors.phone)} aria-describedby={errors.phone ? "registerform-phone-error" : undefined} autoComplete="tel"
             type="tel"
             name="phone"
             value={formData.phone}
@@ -217,18 +217,18 @@ const RegisterForm = ({ onSubmit, loading }) => {
             placeholder="9876543210"
           />
           {errors.phone && (
-            <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
+            <p id="registerform-phone-error" role="alert" className="mt-1 text-sm text-red-600">{errors.phone}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+        <label htmlFor="registerform-password" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
           Password
         </label>
         <div className="relative">
           <HiLockClosed className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <input
+          <input id="registerform-password" aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "registerform-password-error" : undefined} autoComplete="new-password"
             type={showPassword ? "text" : "password"}
             name="password"
             value={formData.password}
@@ -242,11 +242,12 @@ const RegisterForm = ({ onSubmit, loading }) => {
             minLength={6}
           />
           {errors.password && (
-            <p className="mt-1 text-sm text-red-600">{errors.password}</p>
+            <p id="registerform-password-error" role="alert" className="mt-1 text-sm text-red-600">{errors.password}</p>
           )}
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
             className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-300"
           >
             {showPassword ? (
@@ -259,12 +260,12 @@ const RegisterForm = ({ onSubmit, loading }) => {
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+        <label htmlFor="registerform-confirmPassword" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
           Confirm Password
         </label>
         <div className="relative">
           <HiLockClosed className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <input
+          <input id="registerform-confirmPassword" aria-invalid={Boolean(errors.confirmPassword)} aria-describedby={errors.confirmPassword ? "registerform-confirmPassword-error" : undefined} autoComplete="new-password"
             type="password"
             name="confirmPassword"
             value={formData.confirmPassword}
@@ -279,7 +280,7 @@ const RegisterForm = ({ onSubmit, loading }) => {
             required
           />
           {errors.confirmPassword && (
-            <p className="mt-1 text-sm text-red-600">
+            <p id="registerform-confirmPassword-error" role="alert" className="mt-1 text-sm text-red-600">
               {errors.confirmPassword}
             </p>
           )}

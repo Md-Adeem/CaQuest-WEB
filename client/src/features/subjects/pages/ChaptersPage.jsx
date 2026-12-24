@@ -33,7 +33,7 @@ const ChaptersPage = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       {/* Premium Subject Hero Header */}
       {subject && (
-        <div className="mb-10 relative overflow-hidden rounded-3xl p-8 bg-gradient-to-br from-slate-900 via-slate-800 to-[#0b0f19] border border-slate-700/60 shadow-2xl shadow-indigo-900/20 group">
+        <div className="mb-10 relative overflow-hidden rounded-3xl p-8 cq-night-surface border border-slate-700/60 shadow-2xl shadow-indigo-900/20 group">
           {/* Decorative ambient glows */}
           <div className="absolute w-72 h-72 -top-24 -right-12 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-indigo-400/20 transition-colors duration-700"></div>
           <div className="absolute w-96 h-96 -bottom-32 -left-20 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-400/10 transition-colors duration-700"></div>
@@ -85,7 +85,7 @@ const ChaptersPage = () => {
                     href={gptLink} 
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-400 hover:to-cyan-400 text-white text-sm font-bold rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_25px_rgba(99,102,241,0.5)] hover:-translate-y-0.5 transition-all w-full sm:w-auto overflow-hidden relative group/btn"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 cq-brand-fill text-sm font-bold rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_25px_rgba(99,102,241,0.5)] hover:-translate-y-0.5 transition-all w-full sm:w-auto overflow-hidden relative group/btn"
                   >
                     <span className="absolute inset-0 w-full h-full -ml-[100%] bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover/btn:animate-[shimmer_1.5s_infinite]"></span>
                     <HiSparkles className="w-5 h-5 text-yellow-300" />

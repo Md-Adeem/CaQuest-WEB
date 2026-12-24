@@ -61,7 +61,7 @@ const ProgressPage = () => {
         <div className="inline-flex items-center justify-center p-3 bg-white/50 dark:bg-gray-800/50 backdrop-blur-md rounded-2xl mb-4 shadow-xl border border-gray-200/50 dark:border-gray-700/50 relative z-10 group">
           <HiChartBar className="text-4xl text-indigo-500 drop-shadow-[0_0_10px_rgba(99,102,241,0.5)] group-hover:scale-110 transition-transform duration-500" />
         </div>
-        <h1 className="relative z-10 text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-indigo-800 dark:from-indigo-300 dark:to-cyan-200 tracking-tight leading-tight mb-4">
+        <h1 className="relative z-10 text-4xl md:text-5xl font-extrabold cq-heading-ink tracking-tight leading-tight mb-4">
           Analytics & Progress
         </h1>
         <p className="relative z-10 text-lg sm:text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-medium">
@@ -75,7 +75,7 @@ const ProgressPage = () => {
           onClick={() => setSelectedLevel("")}
           className={`px-6 py-2.5 rounded-xl text-[13px] font-black tracking-widest transition-all duration-300 uppercase ${
             !selectedLevel
-              ? 'bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/30'
+              ? 'cq-brand-fill shadow-lg shadow-indigo-500/30'
               : 'bg-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
           }`}
         >
@@ -87,7 +87,7 @@ const ProgressPage = () => {
             onClick={() => setSelectedLevel(level.id)}
             className={`px-6 py-2.5 rounded-xl text-[13px] font-black tracking-widest transition-all duration-300 uppercase flex items-center gap-2 ${
               selectedLevel === level.id
-                ? 'bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/30'
+                ? 'cq-brand-fill shadow-lg shadow-indigo-500/30'
                 : 'bg-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'
             }`}
           >
@@ -98,7 +98,7 @@ const ProgressPage = () => {
 
       {/* Overview Stats - Premium Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
-        <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-6 text-center shadow-lg shadow-indigo-500/5 group hover:-translate-y-1 transition-transform duration-300">
+        <div className="relative overflow-hidden cq-surface p-6 text-center shadow-lg shadow-indigo-500/5 group hover:-translate-y-1 transition-transform duration-300">
           <div className="absolute -top-10 -right-10 w-24 h-24 bg-blue-500/10 blur-2xl rounded-full"></div>
           <div className="w-14 h-14 bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900/40 dark:to-blue-800/40 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner border border-blue-200 dark:border-blue-700/50">
             <HiAcademicCap className="w-7 h-7 text-blue-600 dark:text-blue-400 drop-shadow-sm group-hover:scale-110 transition-transform" />
@@ -109,7 +109,7 @@ const ProgressPage = () => {
           <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mt-2">Questions Attempted</p>
         </div>
 
-        <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-6 text-center shadow-lg shadow-emerald-500/5 group hover:-translate-y-1 transition-transform duration-300">
+        <div className="relative overflow-hidden cq-surface p-6 text-center shadow-lg shadow-emerald-500/5 group hover:-translate-y-1 transition-transform duration-300">
           <div className="absolute -top-10 -right-10 w-24 h-24 bg-emerald-500/10 blur-2xl rounded-full"></div>
           <div className="w-14 h-14 bg-gradient-to-br from-emerald-100 to-emerald-200 dark:from-emerald-900/40 dark:to-emerald-800/40 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner border border-emerald-200 dark:border-emerald-700/50">
             <HiCheckCircle className="w-7 h-7 text-emerald-600 dark:text-emerald-400 drop-shadow-sm group-hover:scale-110 transition-transform" />
@@ -120,7 +120,7 @@ const ProgressPage = () => {
           <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mt-2">Correct Answers</p>
         </div>
 
-        <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-6 text-center shadow-lg shadow-rose-500/5 group hover:-translate-y-1 transition-transform duration-300">
+        <div className="relative overflow-hidden cq-surface p-6 text-center shadow-lg shadow-rose-500/5 group hover:-translate-y-1 transition-transform duration-300">
           <div className="absolute -top-10 -right-10 w-24 h-24 bg-rose-500/10 blur-2xl rounded-full"></div>
           <div className="w-14 h-14 bg-gradient-to-br from-rose-100 to-rose-200 dark:from-rose-900/40 dark:to-rose-800/40 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner border border-rose-200 dark:border-rose-700/50">
             <HiXCircle className="w-7 h-7 text-rose-600 dark:text-rose-400 drop-shadow-sm group-hover:scale-110 transition-transform" />
@@ -131,7 +131,7 @@ const ProgressPage = () => {
           <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mt-2">Wrong Answers</p>
         </div>
 
-        <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-6 text-center shadow-lg shadow-purple-500/5 group hover:-translate-y-1 transition-transform duration-300">
+        <div className="relative overflow-hidden cq-surface p-6 text-center shadow-lg shadow-purple-500/5 group hover:-translate-y-1 transition-transform duration-300">
           <div className="absolute -top-10 -right-10 w-24 h-24 bg-purple-500/10 blur-2xl rounded-full"></div>
            <div className="w-14 h-14 bg-gradient-to-br from-purple-100 to-purple-200 dark:from-purple-900/40 dark:to-purple-800/40 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner border border-purple-200 dark:border-purple-700/50">
             <HiTrendingUp className="w-7 h-7 text-purple-600 dark:text-purple-400 drop-shadow-sm group-hover:scale-110 transition-transform" />
@@ -154,7 +154,7 @@ const ProgressPage = () => {
       {/* Accuracy Gauge & Tabs Row */}
       <div className="flex flex-col lg:flex-row gap-6 mb-10">
         {/* Accuracy Gauge */}
-        <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-6 shadow-xl shadow-gray-500/5 lg:w-1/3 flex flex-col items-center justify-center">
+        <div className="relative overflow-hidden cq-surface p-6 shadow-xl shadow-gray-500/5 lg:w-1/3 flex flex-col items-center justify-center">
           <h2 className="text-sm font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-6 text-center w-full">
             Hit Rate Accuracy
           </h2>
@@ -213,7 +213,7 @@ const ProgressPage = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex-1 min-w-[120px] flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-black tracking-widest transition-all duration-300 uppercase ${
                   activeTab === tab.id
-                    ? "bg-gradient-to-r from-indigo-600 to-cyan-500 text-white shadow-lg shadow-indigo-500/30"
+                    ? "cq-brand-fill shadow-lg shadow-indigo-500/30"
                     : "bg-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50"
                 }`}
               >
@@ -348,7 +348,7 @@ const ProgressPage = () => {
 
           {/* Daily Activity */}
           {activeTab === "activity" && (
-            <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-6 sm:p-8 shadow-xl shadow-gray-500/5">
+            <div className="relative overflow-hidden cq-surface p-6 sm:p-8 shadow-xl shadow-gray-500/5">
               <h3 className="text-sm font-black text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-6">
                 Last 30 Days Output
               </h3>

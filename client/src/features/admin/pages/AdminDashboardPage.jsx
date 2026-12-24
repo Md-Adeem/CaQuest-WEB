@@ -11,9 +11,9 @@ const AdminDashboardPage = () => {
   const { stats, loading } = useAdminStats();
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)] relative">
+    <div className="cq-admin-page">
       <AdminSidebar />
-      <div className="flex-1 p-4 md:p-8 w-full max-w-[100vw] overflow-x-hidden">
+      <div className="cq-admin-main">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Admin Dashboard</h1>
           <p className="text-gray-500 dark:text-gray-400 mt-1">
@@ -35,7 +35,7 @@ const AdminDashboardPage = () => {
                 Recent Payments
               </h2>
               {stats?.recentPayments?.length > 0 ? (
-                <div className="overflow-x-auto w-full -mx-4 px-4 md:mx-0 md:px-0">
+                <div className="cq-table-scroll" tabIndex={0} role="region" aria-label="Results table">
                   <table className="w-full text-sm min-w-[600px]">
                     <thead>
                       <tr className="border-b border-gray-100 dark:border-gray-700">

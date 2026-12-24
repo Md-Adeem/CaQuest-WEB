@@ -72,20 +72,20 @@ const SearchBar = () => {
     <div ref={searchRef} className="relative w-full max-w-md">
       <div className="relative">
         <HiSearch className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-        <input
+        <input aria-label="Search subjects, chapters and questions"
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => {
             if (results) setIsOpen(true);
           }}
-          placeholder="Search subjects, chapters, questions..."
+          placeholder="Search your study library"
           className="w-full pl-10 pr-10 py-2.5 bg-gray-100 dark:bg-gray-800 border border-transparent rounded-xl 
                      focus:bg-white dark:bg-gray-800 focus:border-primary-300 focus:ring-2 focus:ring-primary-100 
                      transition-all text-sm"
         />
         {query && (
-          <button
+          <button aria-label="Clear search"
             onClick={() => {
               setQuery('');
               setResults(null);

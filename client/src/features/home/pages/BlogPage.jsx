@@ -19,11 +19,11 @@ const BlogPage = () => {
   };
 
   return (
-    <div className="min-h-screen -mt-16 md:-mt-[72px]">
+    <div className="cq-public-page min-h-screen">
       <SEO title="Official Blog | Exam Tips & News" description="Read the latest study strategies and ICAI news on the CaQuest blog." keywords="CA study tips, ICAI exam news, CaQuest blog" schema={blogSchema} />
 
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-white dark:from-slate-950 dark:via-indigo-950 dark:to-slate-900 text-gray-900 dark:text-white py-20 md:py-28 transition-colors duration-500">
+      <section className="cq-public-hero relative overflow-hidden cq-hero-surface text-gray-900 dark:text-white py-20 md:py-28 transition-colors duration-500">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.06)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(99,102,241,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.03)_1px,transparent_1px)] bg-[size:60px_60px]"></div>
         <div className="absolute top-[-80px] right-[-60px] w-[350px] h-[350px] bg-indigo-300/20 dark:bg-indigo-500/20 rounded-full blur-[100px] pointer-events-none"></div>
         <div className="absolute bottom-[-60px] left-[-40px] w-[300px] h-[300px] bg-cyan-300/15 dark:bg-cyan-500/15 rounded-full blur-[80px] pointer-events-none"></div>
@@ -34,7 +34,7 @@ const BlogPage = () => {
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6">
             CaQuest
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-cyan-500 to-emerald-500 dark:from-indigo-400 dark:via-cyan-300 dark:to-emerald-400 mt-2">Blog</span>
+            <span className="block cq-action mt-2">Blog</span>
           </h1>
           <p className="text-lg text-gray-500 dark:text-slate-300/90 max-w-xl mx-auto font-medium">
             Insights, study guides, and the latest news to conquer the ICAI exams.
@@ -54,7 +54,7 @@ const BlogPage = () => {
                   <Link to={`/blog/${post.id}`} className="h-52 w-full relative block overflow-hidden">
                     <img src={post.imageUrl} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-                    <div className="absolute top-4 left-4 bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-[10px] font-black px-3 py-1.5 rounded-full shadow-lg uppercase tracking-widest">
+                    <div className="absolute top-4 left-4 cq-brand-fill text-[10px] font-black px-3 py-1.5 rounded-full shadow-lg uppercase tracking-widest">
                       {post.category}
                     </div>
                   </Link>

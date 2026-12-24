@@ -138,7 +138,7 @@ const AdminChatDashboard = () => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)] relative">
+    <div className="cq-admin-page">
       <AdminSidebar />
       <div className="flex-1 flex h-[calc(100vh-4rem)] lg:h-auto overflow-hidden">
       {/* Left: Conversations List */}
@@ -234,6 +234,7 @@ const AdminChatDashboard = () => {
             {/* Chat Header */}
             <div className="px-4 py-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center gap-3 flex-shrink-0">
               <button
+                aria-label="Back to conversations"
                 onClick={() => setActiveConv(null)}
                 className="md:hidden p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
               >
@@ -297,13 +298,15 @@ const AdminChatDashboard = () => {
             >
               <input
                 type="text"
+                aria-label="Reply to student"
                 value={input}
                 onChange={handleInputChange}
                 placeholder="Reply to student..."
-                className="flex-1 bg-gray-100 dark:bg-gray-900 border-none rounded-full px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500/30 text-gray-900 dark:text-white placeholder-gray-500"
+                className="flex-1 min-w-0 bg-gray-100 dark:bg-gray-900 border-none rounded-full px-4 py-2.5 text-sm focus:ring-2 focus:ring-primary-500/30 text-gray-900 dark:text-white placeholder-gray-500"
               />
               <button
                 type="submit"
+                aria-label="Send reply"
                 disabled={!input.trim()}
                 className="p-2.5 bg-primary-600 hover:bg-primary-700 text-white rounded-full transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
               >

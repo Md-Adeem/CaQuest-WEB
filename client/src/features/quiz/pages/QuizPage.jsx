@@ -129,7 +129,7 @@ const QuizPage = () => {
   if (stage === "setup") {
     return (
       <div className="max-w-2xl mx-auto px-4 py-12">
-        <div className="relative overflow-hidden bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg border border-gray-200 dark:border-gray-700/60 rounded-3xl p-8 sm:p-10 shadow-2xl shadow-indigo-500/10">
+        <div className="relative overflow-hidden cq-surface p-8 sm:p-10 shadow-2xl shadow-indigo-500/10">
           <div className="absolute -top-12 -right-12 w-48 h-48 bg-indigo-500/10 blur-3xl rounded-full pointer-events-none"></div>
           <div className="absolute -bottom-12 -left-12 w-48 h-48 bg-cyan-500/10 blur-3xl rounded-full pointer-events-none"></div>
 
@@ -137,23 +137,24 @@ const QuizPage = () => {
             <div className="w-20 h-20 bg-gradient-to-br from-indigo-50 to-cyan-50 dark:from-indigo-900/30 dark:to-cyan-900/30 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm border border-indigo-100 dark:border-indigo-800/50">
               <span className="text-4xl drop-shadow-sm">📝</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-300 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold cq-action tracking-tight">
               Test Preparation
             </h1>
             <p className="text-sm sm:text-base font-medium text-gray-500 dark:text-gray-400 mt-2">
-              Optimize your practice session parameters
+              Choose how many questions to attempt and how long to spend on each.
             </p>
           </div>
 
           <div className="space-y-8 relative z-10">
             <div>
               <label className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-3 ml-1 uppercase tracking-wider">
-                Question Volume
+                Number of questions
               </label>
               <div className="flex flex-wrap gap-2 md:gap-3">
                 {[5, 10, 15, 20, 30, "All"].map((num) => (
                   <button
                     key={num}
+                    aria-pressed={settings.numberOfQuestions === num}
                     onClick={() =>
                       setSettings({ ...settings, numberOfQuestions: num })
                     }
@@ -177,6 +178,7 @@ const QuizPage = () => {
                 {[30, 45, 60, 90, 120].map((time) => (
                   <button
                     key={time}
+                    aria-pressed={settings.timePerQuestion === time}
                     onClick={() =>
                       setSettings({ ...settings, timePerQuestion: time })
                     }
@@ -212,9 +214,9 @@ const QuizPage = () => {
             <button
               onClick={startQuiz}
               disabled={loading}
-              className="flex justify-center items-center gap-2 w-full py-4 bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-lg font-black tracking-wide rounded-xl shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:shadow-[0_0_30px_rgba(99,102,241,0.6)] hover:-translate-y-0.5 transition-all disabled:opacity-70 disabled:cursor-not-allowed"
+              className="cq-button cq-button--primary w-full"
             >
-              {loading ? "Generating..." : "Commence Quiz"}
+              {loading ? "Generating..." : "Start quiz"}
             </button>
           </div>
         </div>
@@ -227,7 +229,7 @@ const QuizPage = () => {
     const currentQuestion = questions[currentIndex];
 
     return (
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="cq-quiz max-w-4xl mx-auto px-4 py-8">
         {/* Premium Progress & Timer Header */}
         <div className="flex flex-col sm:flex-row items-center justify-between mb-8 gap-6 bg-white/70 dark:bg-gray-800/70 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-gray-200 dark:border-gray-700/60 shadow-lg shadow-indigo-500/5">
           <div className="flex-1 w-full sm:w-auto">
@@ -241,28 +243,27 @@ const QuizPage = () => {
             </div>
             <div className="w-full h-3 bg-gray-100 dark:bg-gray-900 rounded-full overflow-hidden shadow-inner flex border border-gray-200 dark:border-gray-800">
               <div
-                className="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(99,102,241,0.5)]"
+                className="h-full bg-primary-600 rounded-full transition-[width] duration-200"
                 style={{
                   width: `${((currentIndex + 1) / questions.length) * 100}%`,
                 }}
               ></div>
             </div>
           </div>
-          <div
+          <div role="timer" aria-label="Time remaining"
             className={`flex items-center gap-3 px-5 py-2.5 rounded-xl font-mono text-xl font-black shadow-inner shrink-0 ${
               timeLeft < 60
-                ? "bg-rose-50 border border-rose-200 text-rose-600 dark:bg-rose-900/30 dark:border-rose-800/50 dark:text-rose-400 animate-pulse"
+                ? "bg-rose-50 border border-rose-200 text-rose-600 dark:bg-rose-900/30 dark:border-rose-800/50 dark:text-rose-400"
                 : "bg-gray-50 border border-gray-200 dark:bg-gray-900/50 dark:border-gray-700/50 text-gray-700 dark:text-gray-300"
             }`}
           >
-            <HiClock className={`w-6 h-6 ${timeLeft < 60 ? 'animate-bounce' : ''}`} />
+            <HiClock className="w-6 h-6" aria-hidden="true" />
             {formatTime(timeLeft)}
           </div>
         </div>
 
         {/* Question Container */}
-        <div className="relative overflow-hidden bg-white dark:bg-gray-800 rounded-3xl p-6 sm:p-8 mb-8 border border-gray-200 dark:border-gray-700 shadow-xl">
-          <div className="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-indigo-500 to-cyan-500"></div>
+        <div className="cq-surface cq-question-card mb-6">
           <p className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-8 leading-relaxed pl-2">
             {currentQuestion.questionText}
           </p>
@@ -272,7 +273,8 @@ const QuizPage = () => {
               <button
                 key={optIndex}
                 onClick={() => handleAnswer(currentQuestion._id, optIndex)}
-                className={`w-full text-left p-4 rounded-xl border-2 transition-all ${
+                aria-pressed={answers[currentQuestion._id] === optIndex}
+                className={`cq-question-option w-full text-left p-3 rounded-xl border transition-colors ${
                   answers[currentQuestion._id] === optIndex
                     ? "border-primary-500 bg-primary-50 dark:bg-primary-900/30 dark:text-primary-300"
                     : "border-gray-200 dark:border-gray-700 hover:border-primary-300"
@@ -296,7 +298,7 @@ const QuizPage = () => {
         </div>
 
         {/* Navigation */}
-        <div className="flex items-center justify-between">
+        <div className="cq-quiz-controls">
           <button
             onClick={() => setCurrentIndex(Math.max(0, currentIndex - 1))}
             disabled={currentIndex === 0}
@@ -312,7 +314,9 @@ const QuizPage = () => {
               <button
                 key={i}
                 onClick={() => setCurrentIndex(i)}
-                className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                aria-label={"Question " + (i + 1) + (answers[q._id] !== undefined ? ", answered" : "")}
+                aria-current={i === currentIndex ? "step" : undefined}
+                className={`w-10 h-10 rounded-lg text-xs font-bold transition-colors ${
                   i === currentIndex
                     ? "bg-primary-600 text-white"
                     : answers[q._id] !== undefined

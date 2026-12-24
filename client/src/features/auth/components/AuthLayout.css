@@ -1,0 +1,27 @@
+.cq-auth { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: center; justify-items: center; padding-block: clamp(1.4rem, 5vw, 4rem); }
+.cq-auth-visual { display: none; }
+.cq-auth-panel { width: min(100%, 30rem); padding: clamp(1.1rem, 4vw, 2.35rem); }
+.cq-auth-panel header { margin-bottom: 1.3rem; }
+.cq-auth-panel header h1 { font-size: clamp(2rem, 4vw, 2.85rem); font-weight: 700; line-height: 1.04; text-wrap: initial; }
+.cq-auth-panel header p { margin-top: .45rem; color: var(--cq-muted); line-height: 1.58; }
+.cq-auth-panel label { display: block; margin-bottom: .35rem; font-size: .89rem; font-weight: 700; }
+.cq-auth-panel :is(form, .cq-auth-confirm) { min-width: 0; }
+.cq-auth-google { display: flex; justify-content: center; margin-bottom: .9rem; }
+.cq-auth-divider { display: flex; align-items: center; gap: .65rem; color: var(--cq-muted); margin-bottom: 1rem; font-size: .83rem; white-space: nowrap; }
+.cq-auth-divider::before, .cq-auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--cq-line); }
+.cq-auth-password { position: relative; }
+.cq-auth-password input { padding-right: 3rem; }
+.cq-auth-password button { position: absolute; inset: 0 0 0 auto; display: grid; width: 44px; place-items: center; color: var(--cq-muted); }
+.cq-auth-password button svg { width: 1.1rem; height: 1.1rem; }
+.cq-auth-error { padding: .6rem .8rem; border-radius: 7px; background: #fae2e6; color: #7d2639; font-size: .9rem; margin-bottom: .8rem; }
+@media (min-width: 900px) {
+  .cq-auth { grid-template-columns: 1fr 1fr; align-items: stretch; justify-items: stretch; gap: clamp(1.5rem, 5vw, 4.5rem); }
+  .cq-auth-visual { position: relative; display: flex; min-height: 31rem; align-self: stretch; align-items: flex-end; isolation: isolate; overflow: hidden; border-radius: var(--cq-radius); background: var(--cq-night); color: white; padding: 1.7rem; }
+  .cq-auth-visual img, .cq-auth-visual::before { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cq-auth-visual img { z-index: -2; }
+  .cq-auth-visual::before { z-index: -1; background: linear-gradient(0deg,#151427f4,#15142744 65%); content: ""; }
+  .cq-auth-visual span { display: flex; align-items: center; gap: .55rem; font-weight: 700; color: var(--cq-lime); }
+  .cq-auth-visual span svg { width: 1.2rem; height: 1.2rem; }
+  .cq-auth-visual p { max-width: 14ch; margin-top: .65rem; font: 700 clamp(2rem,4vw,3.45rem)/1 var(--cq-heading); letter-spacing: -.055em; }
+  .cq-auth-panel { align-self: center; justify-self: center; }
+}

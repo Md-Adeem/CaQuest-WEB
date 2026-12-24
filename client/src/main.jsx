@@ -9,6 +9,9 @@ import { ThemeProvider } from './shared/context/ThemeContext';
 import ErrorBoundary from './shared/components/ErrorBoundary';
 import ScrollToTop from './shared/components/ScrollToTop';
 import './styles/index.css';
+import './styles/theme.css';
+import './styles/navigation.css';
+import './styles/components.css';
 
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
@@ -27,8 +30,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(
                   toastOptions={{
                     duration: 3000,
                     style: {
-                      background: '#363636',
-                      color: '#fff',
+                      background: 'var(--cq-surface)',
+                      color: 'var(--cq-text)',
+                      border: '1px solid var(--cq-line)',
+                      boxShadow: 'var(--cq-shadow)',
                       borderRadius: '10px',
                       fontSize: '14px',
                     },

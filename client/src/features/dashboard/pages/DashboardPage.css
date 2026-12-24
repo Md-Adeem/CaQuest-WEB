@@ -1,0 +1,29 @@
+.cq-dashboard-banner {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  background: radial-gradient(ellipse at 88% 10%, #3c2c79, var(--cq-night) 73%);
+  color: #fff; border-radius: var(--cq-radius); padding: clamp(1.4rem,4vw,2.65rem);
+}
+.cq-dashboard-banner h1 { font-size: clamp(2rem,5vw,3.85rem); font-weight: 700; line-height: 1.04; }
+.cq-dashboard-banner p { margin-top: .5rem; color: #e0dcf2; }
+.cq-dashboard-metrics, .cq-dashboard-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+.cq-dashboard-metrics > div { padding: .85rem; }
+.cq-dashboard-metrics dt { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; color: var(--cq-muted); font-size: .83rem; }
+.cq-dashboard-metrics dd { overflow-wrap: anywhere; margin-top: .55rem; font: 700 clamp(1.1rem,3vw,1.7rem)/1.2 var(--cq-heading); }
+.cq-dashboard-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.cq-dashboard-block { padding: 1.15rem; }
+.cq-dashboard-block h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: .8rem; }
+.cq-dashboard-levels, .cq-dashboard-actions, .cq-activity, .cq-subscription-list { display: grid; gap: .45rem; }
+.cq-dashboard-levels button {
+  display: flex; align-items: center; gap: .55rem; min-width: 0; padding: .5rem;
+  text-align: left; border: 1px solid var(--cq-line); border-radius: var(--cq-radius-small);
+}
+.cq-dashboard-levels button:is(:hover, [data-current]) { color: var(--cq-action); background: var(--cq-soft); }
+.cq-dashboard-levels small { display: block; margin-top: .15em; color: var(--cq-muted); }
+.cq-dashboard-actions .cq-button { justify-content: flex-start; }
+.cq-activity li { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: .5rem; font-size: .81rem; }
+.cq-subscription-list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem; padding-block: .55rem; border-bottom: 1px solid var(--cq-line); font-size: .85rem; }
+.cq-motivation { padding: 1rem; display: flex; gap: .7rem; align-items: flex-start; }
+.cq-motivation h3 { font-weight: 700; }
+.cq-motivation blockquote { color: var(--cq-muted); margin-top: .2rem; }
+@media (min-width: 1024px) { .cq-dashboard-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (max-width: 710px) { .cq-dashboard-grid { grid-template-columns: 1fr; } }

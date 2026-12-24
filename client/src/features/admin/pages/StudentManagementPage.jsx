@@ -23,9 +23,9 @@ const StudentManagementPage = () => {
   };
 
   return (
-    <div className="flex flex-col lg:flex-row min-h-[calc(100vh-4rem)] relative">
+    <div className="cq-admin-page">
       <AdminSidebar />
-      <div className="flex-1 p-4 md:p-8 w-full max-w-[100vw] overflow-x-hidden">
+      <div className="cq-admin-main">
         <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
@@ -52,7 +52,7 @@ const StudentManagementPage = () => {
           <Loader size="lg" text="Loading students..." />
         ) : (
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-            <div className="overflow-x-auto w-full">
+            <div className="cq-table-scroll" tabIndex={0} role="region" aria-label="Results table">
               <table className="w-full text-left border-collapse min-w-[800px]">
                 <thead>
                   <tr className="bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-700">

@@ -8,9 +8,9 @@ const Loader = ({ size = 'md', text }) => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center py-8">
+    <div role="status" aria-label={text || "Loading"} className="flex flex-col items-center justify-center py-8">
       <div
-        className={`${sizeClasses[size]} border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin`}
+        aria-hidden="true" className={`${sizeClasses[size]} border-4 border-primary-200 border-t-primary-600 rounded-full motion-safe:animate-spin`}
       ></div>
       {text && <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">{text}</p>}
     </div>

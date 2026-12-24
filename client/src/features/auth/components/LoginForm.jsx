@@ -66,12 +66,12 @@ const LoginForm = ({ onSubmit, loading }) => {
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+        <label htmlFor="loginform-email" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
           Email Address
         </label>
         <div className="relative">
           <HiMail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <input
+          <input id="loginform-email" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "loginform-email-error" : undefined} autoComplete="email"
             type="email"
             name="email"
             value={formData.email}
@@ -84,18 +84,18 @@ const LoginForm = ({ onSubmit, loading }) => {
             required
           />
           {errors.email && (
-            <p className="mt-1 text-sm text-red-600">{errors.email}</p>
+            <p id="loginform-email-error" role="alert" className="mt-1 text-sm text-red-600">{errors.email}</p>
           )}
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
+        <label htmlFor="loginform-password" className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
           Password
         </label>
         <div className="relative">
           <HiLockClosed className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <input
+          <input id="loginform-password" aria-invalid={Boolean(errors.password)} aria-describedby={errors.password ? "loginform-password-error" : undefined} autoComplete="current-password"
             type={showPassword ? "text" : "password"}
             name="password"
             value={formData.password}
@@ -108,11 +108,12 @@ const LoginForm = ({ onSubmit, loading }) => {
             required
           />
           {errors.password && (
-            <p className="mt-1 text-sm text-red-600">{errors.password}</p>
+            <p id="loginform-password-error" role="alert" className="mt-1 text-sm text-red-600">{errors.password}</p>
           )}
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
+            aria-label={showPassword ? "Hide password" : "Show password"}
             className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-300"
           >
             {showPassword ? (

@@ -11,7 +11,7 @@ const BlogPostPage = () => {
 
   if (!post) {
     return (
-      <div className="min-h-screen -mt-16 md:-mt-[72px] flex flex-col items-center justify-center bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 px-4">
+      <div className="cq-public-page min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 px-4">
         <div className="text-7xl mb-8">📄</div>
         <h1 className="text-5xl font-extrabold text-white mb-4 tracking-tight">Article Not Found</h1>
         <p className="text-slate-300 mb-8 font-medium">We couldn't find the blog post you're looking for.</p>
@@ -33,7 +33,7 @@ const BlogPostPage = () => {
   };
 
   return (
-    <div className="min-h-screen -mt-16 md:-mt-[72px]">
+    <div className="cq-public-page min-h-screen">
       <SEO title={post.title} description={post.excerpt} keywords={`${post.category}, CA exams, CaQuest`} image={post.imageUrl} schema={articleSchema} />
 
       {/* Hero Image */}
@@ -49,7 +49,7 @@ const BlogPostPage = () => {
               <HiArrowLeft className="w-3.5 h-3.5" />
               Back to Blog
             </Link>
-            <div className="bg-gradient-to-r from-indigo-600 to-cyan-500 text-white text-[10px] font-black px-4 py-1.5 rounded-full shadow-lg uppercase tracking-widest inline-block mb-4">
+            <div className="cq-brand-fill text-[10px] font-black px-4 py-1.5 rounded-full shadow-lg uppercase tracking-widest inline-block mb-4">
               {post.category}
             </div>
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] mb-4 tracking-tight max-w-3xl">
@@ -123,7 +123,7 @@ const BlogPostPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
-              Related <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500">Articles</span>
+              Related <span className="cq-action">Articles</span>
             </h3>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

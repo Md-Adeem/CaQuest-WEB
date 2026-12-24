@@ -116,8 +116,9 @@ const StudentChatWidget = () => {
       {/* Floating Chat Button */}
       {!isOpen && (
         <button
+          aria-label={unreadCount ? "Open support chat, " + unreadCount + " unread" : "Open support chat"}
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-primary-600 to-primary-700 text-white rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 flex items-center justify-center group"
+          className="fixed bottom-6 right-6 z-50 w-14 h-14 cq-brand-fill text-white rounded-full shadow-lg hover:shadow-xl hover:scale-110 transition-all duration-300 flex items-center justify-center group"
         >
           <HiChat className="w-6 h-6 group-hover:scale-110 transition-transform" />
           {unreadCount > 0 && (
@@ -130,19 +131,20 @@ const StudentChatWidget = () => {
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[360px] h-[500px] bg-white dark:bg-gray-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200 dark:border-gray-700 animate-slide-up">
+        <div role="region" aria-label="Student support" className="fixed bottom-4 right-4 z-50 w-[min(360px,calc(100vw-2rem))] h-[min(500px,75dvh)] bg-white dark:bg-gray-800 rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-gray-200 dark:border-gray-700 animate-slide-up">
           {/* Header */}
-          <div className="px-4 py-3 bg-gradient-to-r from-primary-600 to-primary-700 flex justify-between items-center text-white flex-shrink-0">
+          <div className="px-4 py-3 cq-brand-fill flex justify-between items-center text-white flex-shrink-0">
             <div className="flex items-center gap-2">
               <HiChat className="w-5 h-5" />
               <div>
-                <h3 className="font-bold text-sm">CaQuest Support</h3>
+                <h3 className="font-bold text-sm">CAQuest Support</h3>
                 <span className="text-[10px] opacity-80">
                   {connected ? '● Online' : '○ Connecting...'}
                 </span>
               </div>
             </div>
             <button
+              aria-label="Close support chat"
               onClick={() => setIsOpen(false)}
               className="p-1 hover:bg-white/20 rounded-lg transition-colors"
             >
@@ -204,11 +206,13 @@ const StudentChatWidget = () => {
               type="text"
               value={input}
               onChange={handleInputChange}
+              aria-label="Message to support"
               placeholder="Type a message..."
-              className="flex-1 bg-gray-100 dark:bg-gray-900 border-none rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-primary-500/30 text-gray-900 dark:text-white placeholder-gray-500"
+              className="flex-1 min-w-0 bg-gray-100 dark:bg-gray-900 border-none rounded-full px-4 py-2 text-sm focus:ring-2 focus:ring-primary-500/30 text-gray-900 dark:text-white placeholder-gray-500"
             />
             <button
               type="submit"
+              aria-label="Send support message"
               disabled={!input.trim()}
               className="p-2 bg-primary-600 hover:bg-primary-700 text-white rounded-full transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
             >

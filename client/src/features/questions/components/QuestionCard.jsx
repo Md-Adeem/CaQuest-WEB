@@ -83,7 +83,7 @@ const QuestionCard = ({ question, index }) => {
 
   if (question.type === "SUBJECTIVE") {
     return (
-      <div id={question._id} className="card animate-fade-in scroll-mt-24 transition-all duration-1000">
+      <div id={question._id} className="cq-question-card cq-surface scroll-mt-24">
         {/* Header */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
@@ -113,7 +113,8 @@ const QuestionCard = ({ question, index }) => {
                 ? "text-yellow-500 bg-yellow-50 hover:bg-yellow-100"
                 : "text-gray-400 hover:text-yellow-500 hover:bg-yellow-50"
             }`}
-            title={isBookmarked ? "Remove Bookmark" : "Bookmark Question"}
+            aria-label={isBookmarked ? "Remove bookmark" : "Bookmark question"}
+          aria-pressed={isBookmarked}
           >
             <HiBookmark
               className={`w-5 h-5 ${bookmarkLoading ? "animate-spin" : ""}`}
@@ -174,7 +175,7 @@ const QuestionCard = ({ question, index }) => {
               <div className="p-4 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-xl relative">
                 <button
                   onClick={() => setIsAiModalOpen(true)}
-                  className="absolute top-4 right-4 inline-flex items-center gap-1 px-3 py-1.5 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition-all"
+                  className="inline-flex mb-3 items-center gap-1 px-3 py-1.5 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition-all"
                 >
                   <HiSparkles className="text-yellow-300 w-3.5 h-3.5" />
                   Ask AI Tutor
@@ -182,7 +183,7 @@ const QuestionCard = ({ question, index }) => {
                 <p className="text-sm font-semibold text-blue-700 dark:text-blue-300 mb-1">
                   Answer:
                 </p>
-                <div className="text-sm text-blue-600 dark:text-blue-400 mt-3 pr-24">
+                <div className="text-sm text-blue-600 dark:text-blue-400 mt-3">
                   {renderMarkdown(question.modelAnswer)}
                 </div>
               </div>
@@ -250,7 +251,7 @@ const QuestionCard = ({ question, index }) => {
   };
 
   return (
-    <div id={question._id} className="card animate-fade-in scroll-mt-24 transition-all duration-1000">
+    <div id={question._id} className="cq-question-card cq-surface scroll-mt-24">
       {/* Question Header */}
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-3">
@@ -278,7 +279,8 @@ const QuestionCard = ({ question, index }) => {
               ? "text-yellow-500 bg-yellow-50 hover:bg-yellow-100"
               : "text-gray-400 hover:text-yellow-500 hover:bg-yellow-50"
           }`}
-          title={isBookmarked ? "Remove Bookmark" : "Bookmark Question"}
+          aria-label={isBookmarked ? "Remove bookmark" : "Bookmark question"}
+          aria-pressed={isBookmarked}
         >
           <HiBookmark
             className={`w-5 h-5 ${bookmarkLoading ? "animate-spin" : ""}`}
@@ -298,7 +300,8 @@ const QuestionCard = ({ question, index }) => {
             key={optionIndex}
             onClick={() => handleOptionSelect(optionIndex)}
             disabled={showAnswer}
-            className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 ${getOptionClass(
+            aria-pressed={selectedOption === optionIndex}
+            className={`cq-question-option w-full text-left p-3 sm:p-4 rounded-xl border transition-colors ${getOptionClass(
               optionIndex
             )}`}
           >
@@ -317,6 +320,8 @@ const QuestionCard = ({ question, index }) => {
                 {String.fromCharCode(65 + optionIndex)}
               </div>
               <span className="text-gray-700 dark:text-gray-200">{option}</span>
+              {showAnswer && optionIndex === question.correctAnswer && <span className="sr-only">Correct answer</span>}
+              {showAnswer && optionIndex === selectedOption && optionIndex !== question.correctAnswer && <span className="sr-only">Incorrect answer</span>}
             </div>
           </button>
         ))}
@@ -324,10 +329,10 @@ const QuestionCard = ({ question, index }) => {
 
       {/* Explanation */}
       {showAnswer && question.explanation && (
-        <div className="mt-5 p-4 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-xl relative">
+        <div className="mt-5 p-4 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-800 rounded-xl relative" aria-live="polite">
           <button
             onClick={() => setIsAiModalOpen(true)}
-            className="absolute top-4 right-4 inline-flex items-center gap-1 px-3 py-1.5 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition-all"
+            className="inline-flex mb-3 items-center gap-1 px-3 py-1.5 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white text-xs font-semibold rounded-lg shadow-sm hover:shadow transition-all"
           >
             <HiSparkles className="text-yellow-300 w-3.5 h-3.5" />
             Ask AI Tutor
@@ -335,7 +340,7 @@ const QuestionCard = ({ question, index }) => {
           <p className="text-sm font-semibold text-blue-700 dark:text-blue-300 mb-1">
             Explanation:
           </p>
-          <div className="text-sm text-blue-600 dark:text-blue-400 mt-3 pr-24">{renderMarkdown(question.explanation)}</div>
+          <div className="text-sm text-blue-600 dark:text-blue-400 mt-3">{renderMarkdown(question.explanation)}</div>
         </div>
       )}
 
